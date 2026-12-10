@@ -69,7 +69,7 @@ html[dir="rtl"] .pcard:hover .glare::before,html[dir="rtl"] .ocard:hover .glare:
 .stack-card:nth-child(3){background:linear-gradient(140deg,color-mix(in srgb,var(--rose) 34%,var(--card-2)),var(--card) 70%)}
 .stack-card:nth-child(4){background:linear-gradient(140deg,var(--burg),color-mix(in srgb,var(--rose) 50%,var(--card)));border-color:color-mix(in srgb,var(--rose-2) 50%,transparent)}
 html[data-theme="light"] .stack-card:nth-child(4){color:var(--on-accent)}
-html[data-theme="light"] .stack-card:nth-child(4) p{color:rgba(244,249,255,.86)}
+html[data-theme="light"] .stack-card:nth-child(4) p{color:rgba(255,248,245,.86)}
 .stack-num{font:800 clamp(44px,7vw,88px)/1 var(--f-lat);color:transparent;-webkit-text-stroke:1.5px var(--rose-2);opacity:.9}
 .stack-card h3{font:800 clamp(24px,3vw,36px)/1.3 var(--f-disp)}
 .stack-card p{margin-top:6px;max-width:52ch;color:var(--ivory-2)}
@@ -119,7 +119,7 @@ html[data-theme="light"] .foot-col h3{color:var(--rose)}
 
 /* 11 — Command palette (Ctrl/⌘ K) ----------------------------------------- */
 .cmdk{width:min(640px,100% - 24px);max-height:min(560px,100dvh - 48px);margin:clamp(12px,12vh,120px) auto auto;padding:0;border:1px solid var(--line-2);border-radius:22px;background:var(--glass);color:var(--ivory);box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);overflow:hidden}
-.cmdk::backdrop{background:rgba(2,6,10,.55);backdrop-filter:blur(4px)}
+.cmdk::backdrop{background:rgba(8,2,5,.55);backdrop-filter:blur(4px)}
 .cmdk[open]{animation:cmdkIn .32s var(--ease-out)}
 @keyframes cmdkIn{from{opacity:0;transform:translateY(-12px) scale(.98)}}
 .cmdk-box{display:flex;flex-direction:column;max-height:inherit}
@@ -142,8 +142,8 @@ html[data-theme="light"] .cmdk-t mark{color:var(--rose)}
 .cmdk-empty{padding:28px 12px;text-align:center;color:var(--ivory-3)}
 .cmdk-foot{display:flex;gap:18px;justify-content:flex-end;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--ivory-3)}
 .cmdk-foot span{display:inline-flex;align-items:center;gap:4px}
-html[data-theme="light"] .cmdk{box-shadow:0 30px 80px rgba(20,70,120,.2)}
-html[data-theme="light"] .cmdk::backdrop{background:rgba(11,34,54,.25)}
+html[data-theme="light"] .cmdk{box-shadow:0 30px 80px rgba(70,20,35,.2)}
+html[data-theme="light"] .cmdk::backdrop{background:rgba(50,16,29,.25)}
 
 /* 12 — responsive -------------------------------------------------------- */
 @media(max-width:1023px){
@@ -177,7 +177,7 @@ html[data-theme="light"] .cmdk::backdrop{background:rgba(11,34,54,.25)}
 }
 
 /* 14 — accessibility pass (مراجعة Apple HIG: accessibility.md › Vision / Mobility) ----------
-   النص بلون --rose على الخلفية الداكنة كان 1.83:1. في الوضع الداكن يصبح لون النص
+   النص بلون --rose (#800020) على الخلفية الداكنة كان 1.83:1. في الوضع الداكن يصبح لون النص
    المميّز --rose-2 (8.73:1)، ويبقى --rose في الوضع الفاتح (10.39:1). الأزرار المملوءة لا تتغير. */
 :root{--accent-text:var(--rose-2)}
 html[data-theme="light"]{--accent-text:var(--rose)}
@@ -192,9 +192,9 @@ html[data-theme="light"]{--accent-text:var(--rose)}
 /* 15 — Intro «التاج ينصهر ويتشكّل» (intro.js) ----------------------------------- */
 @property --hole{syntax:"<length>";inherits:true;initial-value:0px}
 #preloader{--hole:0px;overflow:hidden;background:none!important;transition:opacity .5s var(--ease),visibility .5s,--hole 1.05s cubic-bezier(.7,0,.2,1)}
-#preloader::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(120% 80% at 50% 110%,#0b2238 0%,#040c15 55%,#020609 100%)}
+#preloader::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(120% 80% at 50% 110%,#2a0710 0%,#0b0306 55%,#050102 100%)}
 #introFx{position:absolute;inset:0;z-index:0;pointer-events:none}
-.pl-heat{position:absolute;inset:auto -10% -30% -10%;height:70%;z-index:0;background:radial-gradient(50% 60% at 50% 100%,rgba(255,110,20,.28),color-mix(in srgb,var(--rose) 18%,transparent) 45%,transparent 75%);filter:blur(10px);animation:plHeat 2.2s ease-in-out infinite alternate;pointer-events:none}
+.pl-heat{position:absolute;inset:auto -10% -30% -10%;height:70%;z-index:0;background:radial-gradient(50% 60% at 50% 100%,rgba(255,110,20,.28),rgba(128,0,32,.18) 45%,transparent 75%);filter:blur(10px);animation:plHeat 2.2s ease-in-out infinite alternate;pointer-events:none}
 @keyframes plHeat{from{opacity:.55;transform:scaleY(.92)}to{opacity:1;transform:scaleY(1.06)}}
 #preloader .pl-logo-shell{position:relative;z-index:2;width:min(300px,62vw);aspect-ratio:460/417}
 #preloader .pl-static{animation:none;position:relative;z-index:1;width:100%;height:auto;transform-origin:50% 50%;will-change:transform,opacity}
@@ -208,18 +208,18 @@ html[data-theme="light"]{--accent-text:var(--rose)}
 .pl-ring{position:absolute;z-index:1;top:50%;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid rgba(255,196,120,.9);box-shadow:0 0 30px rgba(255,150,60,.8),inset 0 0 30px rgba(255,150,60,.5);opacity:0;pointer-events:none}
 #preloader.burst .pl-ring{animation:plRing 1.1s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes plRing{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(60);border-width:.5px}}
-.pl-word{position:relative;z-index:2;display:grid;justify-items:center;gap:6px;margin-top:-6px;color:#EAF4FF}
-.pl-word b{font:900 clamp(26px,5vw,40px)/1.2 var(--f-disp);letter-spacing:-.01em;background:linear-gradient(100deg,var(--rose-2) 20%,#fff 50%,var(--rose-2) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.pl-word span{font:600 clamp(9px,1.6vw,11px) var(--f-lat);letter-spacing:.38em;color:color-mix(in srgb,var(--rose-2) 85%,transparent);direction:ltr}
+.pl-word{position:relative;z-index:2;display:grid;justify-items:center;gap:6px;margin-top:-6px;color:#FFF4F0}
+.pl-word b{font:900 clamp(26px,5vw,40px)/1.2 var(--f-disp);letter-spacing:-.01em;background:linear-gradient(100deg,#D3A18C 20%,#fff 50%,#D3A18C 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.pl-word span{font:600 clamp(9px,1.6vw,11px) var(--f-lat);letter-spacing:.38em;color:rgba(211,161,140,.85);direction:ltr}
 #preloader.cine .pl-word>*{opacity:0;transform:translateY(14px);filter:blur(8px);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out),filter .8s var(--ease-out)}
 #preloader.cine.formed .pl-word b{opacity:1;transform:none;filter:none;animation:shine 2.4s linear .2s infinite}
 #preloader.cine.formed .pl-word span{opacity:1;transform:none;filter:none;transition-delay:.18s}
 #preloader.lite .pl-word{animation:plIn .7s var(--ease-out) .1s both}
 #preloader .pl-foot{position:relative;z-index:2;width:min(140px,40vw);animation:none}
-#preloader .pl-bar{background:color-mix(in srgb,var(--rose-2) 18%,transparent)}
-#preloader .pl-bar i{background:linear-gradient(90deg,#ff8a2a,var(--rose-2),#fff)}
-.pl-skip{position:absolute;z-index:3;bottom:calc(24px + var(--sab));inset-inline-end:24px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid color-mix(in srgb,var(--rose-2) 35%,transparent);border-radius:999px;color:rgba(234,244,255,.8);font-size:14px;font-weight:600;background:rgba(20,5,11,.4);backdrop-filter:blur(8px);opacity:0;animation:plIn .5s var(--ease-out) .9s forwards;transition:color .2s,border-color .2s}
-.pl-skip:hover{color:#fff;border-color:var(--rose-2)}
+#preloader .pl-bar{background:rgba(211,161,140,.18)}
+#preloader .pl-bar i{background:linear-gradient(90deg,#ff8a2a,#D3A18C,#fff)}
+.pl-skip{position:absolute;z-index:3;bottom:calc(24px + var(--sab));inset-inline-end:24px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid rgba(211,161,140,.35);border-radius:999px;color:rgba(255,244,240,.8);font-size:14px;font-weight:600;background:rgba(20,5,11,.4);backdrop-filter:blur(8px);opacity:0;animation:plIn .5s var(--ease-out) .9s forwards;transition:color .2s,border-color .2s}
+.pl-skip:hover{color:#fff;border-color:#D3A18C}
 .pl-skip .i{width:16px;height:16px}
 #preloader.lite .pl-skip{display:none}
 /* البوابة: ثقب دائري ينفتح من المركز مع حلقة ذهبية على حافته */
