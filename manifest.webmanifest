@@ -1,0 +1,20 @@
+{
+  "name": "تاج عدن — تجهيز المطاعم والكوفيات",
+  "short_name": "تاج عدن",
+  "description": "معدات مطاعم وكوفيات مختارة. تصفّح، أضف للسلة، وأرسل طلبك عبر واتساب.",
+  "lang": "ar-IQ",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11070B",
+  "theme_color": "#11070B",
+  "icons": [
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "assets/favicon-64.png", "sizes": "64x64", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "العروض", "url": "./#/offers" },
+    { "name": "كل المنتجات", "url": "./#/browse" }
+  ]
+}
