@@ -35,7 +35,7 @@ const IC={
 };
 const icon=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ico=cat=>`<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="${IC[cat]||IC.kitchen}"/></svg>`;
-const hues=[['#4B381A','#17120A'],['#6B5124','#241B0D'],['#8A6A30','#302311']];
+const hues=[['#183247','#07131F'],['#20445D','#0A1826'],['#2B5873','#0D2235']];
 function art(p,withImg=true){
   const i=P.indexOf(p),h=hues[i%hues.length];
   const src=(p.images&&p.images.length?p.images[Math.min(p.featured||0,p.images.length-1)]:p.photo)||'';
@@ -580,7 +580,7 @@ const TajTheme={
     try{localStorage.setItem(this.key,t)}catch{}
     const label=t==='dark'?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن';
     if(b){b.setAttribute('aria-label',label);b.title=label}
-    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0B0A08':'#FBF8F0';
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#050D16':'#F4F9FF';
   },
   set(theme,ev){
     if(ev&&!reduced&&document.startViewTransition){document.startViewTransition(()=>this.apply(theme))}
@@ -641,7 +641,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
     whatsapp: model.config.contact.whatsapp,
     whatsapp2: model.config.contact.whatsapp2,
     whatsapp3: model.config.contact.whatsapp3,
-    address: 'الوزيرية — قرب الفلكة',
+    address: 'الكرادة — شارع النضال — مصرف الموصل',
     hours: 'يوميًا، بالتنسيق عبر الهاتف',
     theme: localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'
   };
@@ -1629,7 +1629,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
       if (!settings.whatsapp || ['07779836432','9647779836432','07740100034','07711117619'].includes(settings.whatsapp)) settings.whatsapp = model.config.contact.whatsapp;
       if (!settings.whatsapp2 || ['07740100034','07811117619'].includes(settings.whatsapp2)) settings.whatsapp2 = model.config.contact.whatsapp2;
       if (!settings.whatsapp3) settings.whatsapp3 = model.config.contact.whatsapp3;
-      if (!settings.address || settings.address === 'العراق' || settings.address.includes('الكرادة') || settings.address === 'الوزيرية — قرب الفلكة') settings.address = 'الوزيرية — قرب الفلكة';
+      if (!settings.address || settings.address === 'العراق' || settings.address.includes('الكرادة') || settings.address === 'الوزيرية — قرب الفلكة') settings.address = 'الكرادة — شارع النضال — مصرف الموصل';
       delete settings.telegram;
       delete settings.instagram;
       settings.theme = storedTheme();
@@ -1650,7 +1650,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
 
   window.addEventListener('taj-order-sent',() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors=['#D6AE52','#F2D98B','#FFFFFF','#98701F'];
+    const colors=['#7CC4F8','#B5E0FF','#FFFFFF','#1C75BF'];
     for(let index=0;index<26;index++){
       const piece=document.createElement('i');
       piece.className='confetti-piece';
