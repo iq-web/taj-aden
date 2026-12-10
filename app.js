@@ -641,7 +641,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
     whatsapp: model.config.contact.whatsapp,
     whatsapp2: model.config.contact.whatsapp2,
     whatsapp3: model.config.contact.whatsapp3,
-    address: 'العلاوي شارع 6',
+    address: 'الوزيرية — قرب الفلكة',
     hours: 'يوميًا، بالتنسيق عبر الهاتف',
     theme: localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'
   };
@@ -1629,7 +1629,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
       if (!settings.whatsapp || ['07779836432','9647779836432','07740100034','07711117619'].includes(settings.whatsapp)) settings.whatsapp = model.config.contact.whatsapp;
       if (!settings.whatsapp2 || ['07740100034','07811117619'].includes(settings.whatsapp2)) settings.whatsapp2 = model.config.contact.whatsapp2;
       if (!settings.whatsapp3) settings.whatsapp3 = model.config.contact.whatsapp3;
-      if (!settings.address || settings.address === 'العراق' || settings.address.includes('الكرادة') || settings.address === 'الوزيرية — قرب الفلكة') settings.address = 'العلاوي شارع 6';
+      if (!settings.address || settings.address === 'العراق' || settings.address.includes('الكرادة') || settings.address === 'الوزيرية — قرب الفلكة') settings.address = 'الوزيرية — قرب الفلكة';
       delete settings.telegram;
       delete settings.instagram;
       settings.theme = storedTheme();
