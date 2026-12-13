@@ -196,7 +196,6 @@
       }
     }
     if (!settledShown && t > T_FORM) { settledShown = true; pre.classList.add('formed'); }
-    if (!burstDone && t > T_BURST) burst();
 
     /* الشرار */
     for (var s = sparks.length - 1; s >= 0; s--) {
