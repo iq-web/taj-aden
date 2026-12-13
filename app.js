@@ -3,6 +3,7 @@
 (() => {
 'use strict';
 const CONFIG=window.TAJ_CONFIG;
+const CART_KEY='ta_cart_'+((window.TAJ_SUPABASE&&window.TAJ_SUPABASE.branch)||'main');
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
@@ -35,7 +36,7 @@ const IC={
 };
 const icon=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ico=cat=>`<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="${IC[cat]||IC.kitchen}"/></svg>`;
-const hues=[['#4B381A','#17120A'],['#6B5124','#241B0D'],['#8A6A30','#302311']];
+const hues=[['#4A1022','#1B0A11'],['#63021E','#241019'],['#7A1530','#32131F']];
 function art(p,withImg=true){
   const i=P.indexOf(p),h=hues[i%hues.length];
   const src=(p.images&&p.images.length?p.images[Math.min(p.featured||0,p.images.length-1)]:p.photo)||'';
@@ -47,8 +48,8 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.classList&&t.class
 
 /* ---------- المخزن ---------- */
 let cart={};
-function loadCart(){try{const r=JSON.parse(localStorage.getItem('ta_cart')||'{}');Object.keys(r).forEach(id=>{const q=Number(r[id]);if(byId(id)&&q>0)cart[id]=clamp(Math.floor(q),1,99)})}catch{cart={}}}
-function saveCart(){try{localStorage.setItem('ta_cart',JSON.stringify(cart))}catch{}}
+function loadCart(){try{const r=JSON.parse(localStorage.getItem(CART_KEY)||'{}');Object.keys(r).forEach(id=>{const q=Number(r[id]);if(byId(id)&&q>0)cart[id]=clamp(Math.floor(q),1,99)})}catch{cart={}}}
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch{}}
 const cartCount=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 
 /* ---------- عدّ تصاعدي ---------- */
@@ -69,17 +70,22 @@ function animNum(el,to,suffix,dur){
 /* ---------- الطبقات (سلة / عرض سريع) ---------- */
 const app=$('#app'),overlay=$('#overlay');
 let active=null,lastFocus=null;
+/* زر الرجوع بالتلفون يسكّر السلة/العرض السريع بدل ما يطلع من الموقع */
+let layerHist=false;
+addEventListener('popstate',()=>{if(layerHist){layerHist=false;if(active)closeLayer(false,'pop')}});
 function focusables(root){return $$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])',root).filter(x=>x.offsetParent!==null)}
 function openLayer(el,trigger){
-  if(active&&active!==el)closeLayer(true);
+  if(active&&active!==el)closeLayer(true,'swap');
   if(!lastFocus||!active)lastFocus=trigger||document.activeElement;
   active=el;
+  if(!layerHist){try{history.pushState({tajLayer:1},'');layerHist=true}catch(e){}}
   el.classList.add('open');el.setAttribute('aria-hidden','false');
   overlay.classList.add('open');app.inert=true;document.body.classList.add('lock');
   setTimeout(()=>{const f=focusables(el).find(x=>!x.classList.contains('close')&&!x.matches('[data-act="close"]'))||el;f.focus({preventScroll:true})},60);
 }
-function closeLayer(skip){
+function closeLayer(skip,why){
   if(!active)return;
+  if(layerHist&&why!=='swap'&&why!=='pop'){layerHist=false;if(why==='nav'){try{history.replaceState(null,'')}catch(e){}}else history.back()}
   active.classList.remove('open');active.setAttribute('aria-hidden','true');
   overlay.classList.remove('open');app.inert=false;document.body.classList.remove('lock');
   const lf=lastFocus;active=null;
@@ -317,7 +323,7 @@ document.addEventListener('click',e=>{
     case 'dec':setQty(id,(cart[id]||0)-1);break;
     case 'rm':setQty(id,0);break;
     case 'clear':cart={};saveCart();view='list';renderCart();break;
-    case 'browse':closeLayer(true);location.hash='#/browse';break;
+    case 'browse':closeLayer(true,'nav');location.hash='#/browse';break;
     case 'checkout':view='form';renderCart();setTimeout(()=>{const i=$('#coName');if(i)i.focus()},50);break;
     case 'back':view='list';renderCart();break;
     case 'send':{
@@ -373,7 +379,7 @@ $('#contactForm').addEventListener('submit',e=>{
 /* ---------- تعبئة ثابتة ---------- */
 function fillStatic(){
   $('#waFloat').href=waLink('مرحبًا، أريد الاستفسار عن معدات من تاج عدن.');
-  $('#ctWa').textContent=contactNumbers().map(displayPhone).join(' · ');
+  $('#ctWa').innerHTML=contactNumbers().map(n=>`<a dir="ltr" href="${esc(waLink('',n))}" target="_blank" rel="noopener">${esc(displayPhone(n))}</a>`).join('');
   $('#ctLinks').innerHTML=`<div class="contact-numbers">${contactNumbers().map((phone,index)=>`<div class="contact-number"><b class="num">${esc(displayPhone(phone))}</b><a class="btn btn-primary" href="${esc(waLink('مرحبًا، أريد الاستفسار عن تجهيزات تاج عدن.',phone))}" target="_blank" rel="noreferrer noopener">واتساب ${index+1}</a><a class="mini" href="tel:${esc(normPhone(phone))}">اتصال هاتفي</a></div>`).join('')}</div>`;
   $('#cfWhatsAppChoices').innerHTML=contactChoices('cfWhatsApp',CONFIG.contact.whatsapp);
   $('#copyYear').textContent=CONFIG.brand.year;
@@ -580,7 +586,7 @@ const TajTheme={
     try{localStorage.setItem(this.key,t)}catch{}
     const label=t==='dark'?'التبديل إلى الوضع الفاتح':'التبديل إلى الوضع الداكن';
     if(b){b.setAttribute('aria-label',label);b.title=label}
-    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0B0A08':'#FBF8F0';
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#11070B':'#FFF9F7';
   },
   set(theme,ev){
     if(ev&&!reduced&&document.startViewTransition){document.startViewTransition(()=>this.apply(theme))}
@@ -620,7 +626,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
   })[char]);
   const nowIso = () => new Date().toISOString();
   const defaultLoginHash = 'ebc7c916268f5822c2c6b0128caaea10986edd37e58db908e02d9606882890e1';
-  const DB_NAME = 'taj-aden-demo';
+  const DB_NAME = 'taj-aden-' + ((window.TAJ_SUPABASE && window.TAJ_SUPABASE.branch) || 'demo');
   const DB_STORE = 'website';
   const THEME_KEY = 'taj_theme';
   const icon = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -694,7 +700,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
     });
   }
 
-  function saveState() {
+  function saveLocal() {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(DB_STORE, 'readwrite');
       tx.objectStore(DB_STORE).put({
@@ -708,6 +714,25 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
       tx.onerror = () => reject(tx.error || new Error('تعذّر حفظ البيانات. قد تكون مساحة المتصفح ممتلئة.'));
       tx.onabort = () => reject(tx.error || new Error('أُلغِي حفظ البيانات.'));
     });
+  }
+
+  /* يحفظ محليًا دائمًا، ولو المدير داخل يرفع التعديل لـ Supabase حتى يظهر لكل الزبائن */
+  async function saveState() {
+    await saveLocal();
+    if (window.TajCloud?.enabled && adminAuthenticated()) {
+      await window.TajCloud.save({ products: model.products, categories, offers, settings });
+      await saveLocal();
+    }
+  }
+
+  function applyCloud(data) {
+    model.products.splice(0, model.products.length, ...data.products.map(prepareProduct));
+    categories = data.categories;
+    model.categories.splice(0, model.categories.length, ...categories);
+    offers = data.offers || [];
+    settings = { ...settings, ...(data.settings || {}), theme: storedTheme() };
+    syncOffers();
+    updateContact();
   }
 
   function showError(error) {
@@ -802,10 +827,11 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
   function adminAuthenticated() {
     const token = localStorage.getItem(SESSION_KEY);
     const activity = Number(localStorage.getItem(SESSION_AT) || 0);
-    return Boolean(token && activity && Date.now() - activity < 15 * 60 * 1000);
+    return Boolean(token && activity && Date.now() - activity < 15 * 60 * 1000 && (!window.TajCloud?.enabled || window.TajCloud.hasSession()));
   }
 
   function logout(showMessage = false) {
+    window.TajCloud?.signOut();
     localStorage.removeItem(SESSION_KEY);
     localStorage.removeItem(SESSION_AT);
     clearTimeout(idleTimer);
@@ -840,6 +866,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
       document.body.classList.add('route-admin');
       refreshIdle();
       renderAdmin();
+      $root.scrollTop = 0;
       document.title = 'لوحة الإدارة — تاج عدن';
       return;
     }
@@ -924,7 +951,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
     if (!$root || !adminAuthenticated()) return;
     $root.innerHTML = `<div class="admin-shell">
       <header class="admin-head"><div><h1>لوحة تاج عدن</h1><p>إدارة المتجر والعروض والإعدادات.</p></div><button class="btn btn-ghost" type="button" data-admin-action="logout">تسجيل الخروج</button></header>
-      <div class="admin-warning">وضع تجريبي محلي: البيانات محفوظة في هذا المتصفح فقط، وتسجيل الدخول ليس حماية إنتاجية. لا ترفع هذه النسخة مباشرةً لموقع حقيقي.</div>
+      <div class="admin-warning">${window.TajCloud?.enabled ? 'أي تعديل تحفظه هنا يظهر فورًا لكل زبائن هذا الفرع.' : 'وضع تجريبي محلي: البيانات محفوظة في هذا المتصفح فقط.'}</div>
       <nav class="admin-tabs" aria-label="أقسام الإدارة" role="tablist">
         ${[['overview','نظرة عامة'],['products','المنتجات'],['offers','العروض'],['settings','الفئات والإعدادات']].map(([id,label]) => `<button class="admin-tab" type="button" role="tab" aria-selected="${tab === id}" data-admin-tab="${id}">${label}</button>`).join('')}
       </nav><section id="adminContent" aria-live="polite"></section></div>`;
@@ -1329,6 +1356,13 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
     const oldPassword = String(new FormData(form).get('oldPassword') || '');
     const newPassword = String(new FormData(form).get('newPassword') || '');
     if (newPassword.length < 8) throw new Error('كلمة المرور الجديدة يجب ألا تقل عن 8 محارف.');
+    if (window.TajCloud?.enabled) {
+      await window.TajCloud.changePassword(oldPassword, newPassword);
+      toast('تم تغيير كلمة المرور لحسابك.');
+      form.elements.oldPassword.value = '';
+      form.elements.newPassword.value = '';
+      return;
+    }
     const username = $('#loginUser').value.trim();
     const valid = await verifyLogin(username,oldPassword);
     if (!valid) throw new Error('كلمة المرور الحالية غير صحيحة.');
@@ -1504,7 +1538,14 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
         return;
       }
       try {
-        if (await verifyLogin(user,password)) {
+        let loginOk = false;
+        if (window.TajCloud?.enabled) {
+          error.textContent = 'جارٍ التحقق…';
+          await window.TajCloud.signIn(user, password);
+          loginOk = true;
+          try { const fresh = await window.TajCloud.load(); if (fresh) { applyCloud(fresh); await saveLocal(); } } catch (loadError) { console.warn(loadError); }
+        } else loginOk = await verifyLogin(user,password);
+        if (loginOk) {
           localStorage.removeItem(LOCK_KEY);
           localStorage.setItem(SESSION_KEY,crypto.randomUUID());
           localStorage.setItem(SESSION_AT,String(Date.now()));
@@ -1618,21 +1659,29 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
 
   openDatabase().then(async connection => {
     db = connection;
-    const saved = await readState();
+    let cloud = null;
+    if (window.TajCloud?.enabled) {
+      try { cloud = await window.TajCloud.load(); }
+      catch (error) { console.warn('تعذّر تحميل بيانات الفرع من السيرفر؛ نعرض آخر نسخة محفوظة.', error); }
+    }
+    const saved = cloud || await readState();
     if (saved) {
       model.products.splice(0,model.products.length,...saved.products.map(prepareProduct));
       categories = saved.categories;
       model.categories.splice(0,model.categories.length,...categories);
       offers = saved.offers || [];
       settings = {...settings,...(saved.settings||{})};
-      /* Migrate the old contact/theme state so legacy local data cannot bring back removed accounts. */
-      if (!settings.whatsapp || ['07779836432','9647779836432','07740100034','07711117619'].includes(settings.whatsapp)) settings.whatsapp = model.config.contact.whatsapp;
-      if (!settings.whatsapp2 || ['07740100034','07811117619'].includes(settings.whatsapp2)) settings.whatsapp2 = model.config.contact.whatsapp2;
-      if (!settings.whatsapp3) settings.whatsapp3 = model.config.contact.whatsapp3;
-      if (!settings.address || settings.address === 'العراق' || settings.address.includes('الكرادة') || settings.address === 'الوزيرية — قرب الفلكة') settings.address = 'العلاوي شارع 6';
-      delete settings.telegram;
-      delete settings.instagram;
+      if (!cloud) {
+        /* Migrate the old contact/theme state so legacy local data cannot bring back removed accounts. */
+        if (!settings.whatsapp || ['07779836432','9647779836432','07740100034','07711117619'].includes(settings.whatsapp)) settings.whatsapp = model.config.contact.whatsapp;
+        if (!settings.whatsapp2 || ['07740100034','07811117619'].includes(settings.whatsapp2)) settings.whatsapp2 = model.config.contact.whatsapp2;
+        if (!settings.whatsapp3) settings.whatsapp3 = model.config.contact.whatsapp3;
+        if (!settings.address || settings.address === 'العراق' || settings.address.includes('الكرادة') || settings.address === 'الوزيرية — قرب الفلكة') settings.address = 'العلاوي شارع 6';
+        delete settings.telegram;
+        delete settings.instagram;
+      }
       settings.theme = storedTheme();
+      if (cloud) await saveLocal();
     } else {
       loadSeedOffers();
       await saveState();
@@ -1650,7 +1699,7 @@ window.TajAden={products:P,categories:C,config:CONFIG,refresh:()=>{renderTabs();
 
   window.addEventListener('taj-order-sent',() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors=['#D6AE52','#F2D98B','#FFFFFF','#98701F'];
+    const colors=['#800020','#D3A18C','#FFFFFF','#63021E'];
     for(let index=0;index<26;index++){
       const piece=document.createElement('i');
       piece.className='confetti-piece';

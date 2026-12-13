@@ -260,3 +260,26 @@ body.preloading .nav .logo-mark{opacity:0}
    ويتحرك لليسار. اتجاه LTR للعنصر الزخرفي فقط يجعل الحلقة متصلة بلا حافة ظاهرة. */
 .hero-wave{direction:ltr}
 .hero-wave .wave-track{left:0;right:auto}
+
+
+/* بدون تحديد عند الضغط (نفس أسلوب موقع أثر) -----------------------------------
+   يشيل الوميض الأزرق عند اللمس بالتلفون، ويمنع تحديد النص لما تضغط على زر أو بطاقة
+   أو صورة. الكتابة داخل الحقول تبقى قابلة للتحديد. */
+html{-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--rose) 32%,transparent);color:inherit;text-shadow:none}
+a,button,label,select,summary,nav,[role="button"],[role="tab"],[data-act],[data-fx],.btn,.chips,.pcard,.catcard,.why-card,.stack-card,.bento,.cat-grid,.slider-track,.marquee,.kin,.bottom-nav,.nav,.cmdk-list,.faq summary,img,svg,canvas,#preloader{-webkit-user-select:none;user-select:none}
+img,svg,a{-webkit-user-drag:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"],.admin-root,#adminRoot{-webkit-user-select:text;user-select:text}
+/* بالتلفون: لا إطار حول الزر أو البطاقة بعد اللمس (الإطار يبقى للكيبورد باللابتوب فقط) */
+@media (hover:none) and (pointer:coarse){:focus-visible{outline:none!important}}
+/* الآيفون يكبّر الصفحة تلقائياً إذا خط الحقل أصغر من 16px لما تضغط عليه */
+@media (max-width:1023px){input:not([type=radio]):not([type=checkbox]),select,textarea{font-size:16px!important}}
+/* زر Esc بالبحث ما إله معنى بالتلفون */
+@media (hover:none) and (pointer:coarse){.cmdk-field kbd{display:none}}
+/* أرقام التواصل: كل رقم بسطر ومنفصل حتى ما ينكسر الرقم بالتلفون، وكل رقم يفتح واتساب */
+#ctWa a{display:block;white-space:nowrap;unicode-bidi:isolate;text-align:start;padding:4px 0;color:inherit}
+/* بدون تحديد نص نهائياً بالموقع (حتى النصوص). الحقول ولوحة الإدارة تبقى تتحدد حتى تگدر تكتب وتعدّل */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"],#adminRoot,#adminRoot *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* لوحة الإدارة: السكرول يحرّك اللوحة بس، والموقع اللي وراها يبقى واقف */
+.route-admin #adminRoot{position:fixed;inset:0;z-index:4;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}

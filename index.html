@@ -2,6 +2,8 @@
 <html lang="ar-IQ" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://bpkulgcrjylrrovlnnuj.supabase.co; connect-src 'self' https://bpkulgcrjylrrovlnnuj.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11070B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFF9F7" media="(prefers-color-scheme: light)">
@@ -23,15 +25,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"شركة تاج عدن للتجارة العامة محدودة المسؤولية","description":"تجهيز المطاعم والكوفيات في العراق","telephone":"+9647740100036","contactPoint":[{"@type":"ContactPoint","telephone":"+9647740100036","contactType":"sales"},{"@type":"ContactPoint","telephone":"+9647781076560","contactType":"sales"},{"@type":"ContactPoint","telephone":"+9647736655160","contactType":"sales"}],"address":{"@type":"PostalAddress","streetAddress":"العلاوي شارع 6","addressLocality":"بغداد","addressCountry":"IQ"}}
 </script>
-<script>
-/* تهيئة مبكرة: الثيم + علامة JS قبل أول رسم لمنع الوميض */
-(function(){var d=document.documentElement;d.classList.add('js');try{var v=localStorage.getItem('taj_theme');d.dataset.theme=v==='light'?'light':'dark'}catch(e){d.dataset.theme='dark'}})();
-</script>
+<script src="boot.js?v=20261212g"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261210e">
-<link rel="stylesheet" href="fx.css?v=20261210e">
+<link rel="stylesheet" href="styles.css?v=20261212g">
+<link rel="stylesheet" href="fx.css?v=20261212g">
 <noscript><style>#preloader{display:none!important}body.preloading{overflow:auto!important}.rv,.w,.kicker,.hero-sub,.cta,.stats{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body class="preloading">
@@ -86,7 +85,7 @@
   <div class="pl-foot"><div class="pl-bar"><i id="plBar"></i></div></div>
   <button class="pl-skip" id="plSkip" type="button">تخطّي<svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
 </div>
-<script src="intro.js?v=20261210e"></script>
+<script src="intro.js?v=20261212g"></script>
 
 <div class="pbar" id="pbar" aria-hidden="true"></div>
 
@@ -130,11 +129,11 @@
         <span class="login-mark" aria-hidden="true"><svg class="i"><use href="#i-shield"/></svg></span>
         <span class="login-brand-copy"><small>TAJADAN · CONTROL CENTER</small><strong class="login-title" id="loginHeading">مرحبًا بعودتك</strong><span>سجّل دخولك لإدارة المتجر</span></span>
       </div>
-      <label><span>اسم المستخدم</span><span class="login-input-wrap"><svg class="i login-field-icon" aria-hidden="true"><use href="#i-user"/></svg><input id="loginUser" name="username" autocomplete="username" required></span></label>
+      <label><span>البريد الإلكتروني</span><span class="login-input-wrap"><svg class="i login-field-icon" aria-hidden="true"><use href="#i-user"/></svg><input id="loginUser" name="username" type="email" inputmode="email" dir="ltr" autocomplete="username" required></span></label>
       <label><span>كلمة المرور</span><span class="login-input-wrap password-wrap"><svg class="i login-field-icon" aria-hidden="true"><use href="#i-lock"/></svg><input id="loginPass" name="password" type="password" autocomplete="current-password" required><button class="pass-toggle" id="passToggle" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg class="i eye-open" aria-hidden="true"><use href="#i-eye"/></svg><svg class="i eye-closed" aria-hidden="true"><use href="#i-eye-off"/></svg></button></span></label>
       <p class="login-error" id="loginError" role="status" aria-live="polite"></p>
       <button class="btn btn-primary login-submit" type="submit"><span>دخول إلى لوحة التحكم</span><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-      <div class="demo-warning"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>وضع تجريبي محلي</strong><br>بيانات الدخول والتخزين على هذا الجهاز فقط؛ لا تستخدمه كحماية لموقع منشور.</span></div>
+      <div class="demo-warning"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span><strong>دخول محمي</strong><br>أي تعديل تحفظه يظهر لكل زبائن هذا الفرع مباشرة.</span></div>
     </form>
   </div>
 
@@ -450,10 +449,11 @@
   </form>
 </dialog>
 
-<script src="storage-config.js?v=20261210e"></script>
-<script src="app.js?v=20261210e"></script>
-<script src="motion.js?v=20261210e"></script>
-<script src="vendor/gsap-lenis.js?v=20261210e" defer></script>
-<script src="fx.js?v=20261210e" defer></script>
+<script src="storage-config.js?v=20261212g"></script>
+<script src="cloud.js?v=20261212g"></script>
+<script src="app.js?v=20261212g"></script>
+<script src="motion.js?v=20261212g"></script>
+<script src="vendor/gsap-lenis.js?v=20261212g" defer></script>
+<script src="fx.js?v=20261212g" defer></script>
 </body>
 </html>

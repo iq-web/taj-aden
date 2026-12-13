@@ -55,3 +55,6 @@ window.TAJ_CONFIG={
     {id:"x3",cat:"pos",name:"نظام كاميرات مراقبة 4 كاميرات",desc:"مراقبة المحل على مدار الساعة بوضوح عالٍ.",specs:["4 كاميرات","تسجيل مستمر","مشاهدة عن بعد"]}
   ]
 };
+
+/* الربط مع Supabase: بيانات هذا الفرع ولوحة الإدارة. المفتاح عام (publishable) وآمن للمتصفح؛ الحماية بقواعد RLS. */
+window.TAJ_SUPABASE={url:"https://bpkulgcrjylrrovlnnuj.supabase.co",key:"sb_publishable_1t4w_vqxaGWOWP3B5tSQUw_N4MB52Ec",branch:"alawi"};
