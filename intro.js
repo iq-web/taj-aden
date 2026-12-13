@@ -1,8 +1,8 @@
 /* ==========================================================================
-   تاج عدن — intro.js · انميشن الدخول السينمائي «التاج ينصهر ويتشكّل»
-   1) ظلام + جمر يتصاعد  2) آلاف الجزيئات الذهبية تتجمع وتشكّل الشعار
+   تاج عدن — intro.js · انميشن الدخول السينمائي «النقش الذهبي»
+   1) ظلام + جمر يتصاعد  2) خطوط ضوء ذهبية ترسم حدود الشعار ثم يتعبّى ذهب
    3) انفجار موجة ذهبية + شرار  4) بوابة دائرية تنفتح على الموقع والشعار يطير لمكانه
-   - الزيارة الأولى في الجلسة: النسخة الكاملة (~3.2 ثانية). بعدها: نسخة قصيرة.
+   - الزيارة الأولى في الجلسة: النسخة الكاملة (~3.5 ثانية). بعدها: نسخة قصيرة.
    - تخطّي: زر «تخطّي» أو Esc / Enter / مسافة أو أي نقرة.
    - prefers-reduced-motion: ظهور وتلاشي بسيط بدون جزيئات.
    ========================================================================== */
@@ -87,7 +87,8 @@
   addEventListener('resize', size);
 
   var parts = [], embers = [], sparks = [];
-  var T_ASSEMBLE = 1500, T_BURST = 1650, T_EXIT = 3050;
+  var T_TRACE = 1500, T_FORM = 1950, T_BURST = 2150, T_EXIT = 3400, lw = 1;
+  var io3 = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   var t0 = 0, burstDone = false, settledShown = false;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var ease = function (t) { return 1 - Math.pow(1 - t, 4); };
@@ -98,38 +99,41 @@
   }
   for (var e = 0; e < (mobile ? 26 : 50); e++) { addEmber(); embers[e].y = rnd(H * .35, H); }
 
-  /* أخذ عينات من بكسلات الشعار لتكوين أهداف الجزيئات */
+  /* «النقش الذهبي»: استخراج حدود الشعار كسلاسل نقاط حتى يرسمها الضوء */
   function buildTargets() {
     var r = logo.getBoundingClientRect();
     if (!r.width) return false;
-    var off = document.createElement('canvas'), ow = Math.round(r.width), oh = Math.round(r.height);
-    off.width = ow; off.height = oh;
+    var cw = Math.min(230, Math.round(r.width)), ch = Math.round(cw * r.height / r.width);
+    var off = document.createElement('canvas'); off.width = cw; off.height = ch;
     var octx = off.getContext('2d');
-    try { octx.drawImage(logo, 0, 0, ow, oh); } catch (err) { return false; }
-    var data;
-    try { data = octx.getImageData(0, 0, ow, oh).data; } catch (err) { return false; }
-    var step = mobile ? 4 : 3, max = mobile ? 2600 : 5200, pts = [];
-    for (var y = 0; y < oh; y += step) for (var x = 0; x < ow; x += step) {
-      var i = (y * ow + x) * 4;
-      if (data[i + 3] > 120) pts.push([x, y, data[i], data[i + 1], data[i + 2]]);
-    }
+    var d;
+    try { octx.drawImage(logo, 0, 0, cw, ch); d = octx.getImageData(0, 0, cw, ch).data; } catch (err) { return false; }
+    var on = function (X, Y) { return X >= 0 && Y >= 0 && X < cw && Y < ch && d[(Y * cw + X) * 4 + 3] > 110; };
+    var idx = new Int32Array(cw * ch).fill(-1), pts = [];
+    for (var Y = 0; Y < ch; Y++) for (var X = 0; X < cw; X++)
+      if (on(X, Y) && (!on(X + 1, Y) || !on(X - 1, Y) || !on(X, Y + 1) || !on(X, Y - 1))) { idx[Y * cw + X] = pts.length; pts.push([X, Y]); }
     if (!pts.length) return false;
-    var keep = pts.length > max ? max / pts.length : 1;
-    var cx = W / 2, cy = H / 2;
-    pts.forEach(function (p) {
-      if (Math.random() > keep) return;
-      var tx = r.left + p[0], ty = r.top + p[1];
-      var ang = Math.random() * Math.PI * 2, dist = Math.max(W, H) * rnd(.55, 1.05);
-      parts.push({
-        sx: cx + Math.cos(ang) * dist, sy: cy + Math.sin(ang) * dist,
-        cx: cx + Math.cos(ang + 1.4) * dist * .35, cy: cy + Math.sin(ang + 1.4) * dist * .35,
-        tx: tx, ty: ty, x: 0, y: 0,
-        d: rnd(0, 520) + (Math.hypot(tx - cx, ty - cy) * .9),
-        dur: rnd(900, 1250),
-        c: 'rgb(' + Math.min(255, p[2] + 30) + ',' + Math.min(255, p[3] + 20) + ',' + p[4] + ')',
-        s: rnd(1, step * .62)
-      });
-    });
+    var used = new Uint8Array(pts.length), k = r.width / cw;
+    for (var s0 = 0; s0 < pts.length; s0++) {
+      if (used[s0]) continue;
+      var chain = [], cur = s0;
+      while (cur >= 0) {
+        used[cur] = 1; chain.push(pts[cur]);
+        var px = pts[cur][0], py = pts[cur][1], nx = -1;
+        for (var rr = 1; rr <= 2 && nx < 0; rr++) for (var dy = -rr; dy <= rr && nx < 0; dy++) for (var dx = -rr; dx <= rr; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== rr) continue;
+          var xx = px + dx, yy = py + dy;
+          if (xx < 0 || yy < 0 || xx >= cw || yy >= ch) continue;
+          var jj = idx[yy * cw + xx];
+          if (jj >= 0 && !used[jj]) { nx = jj; break; }
+        }
+        cur = nx;
+      }
+      if (chain.length > 8) parts.push({ p: chain.filter(function (_, i) { return i % 2 === 0 || i === chain.length - 1; }).map(function (q) { return [r.left + q[0] * k, r.top + q[1] * k]; }), d: 0 });
+    }
+    parts.sort(function (x, y) { return y.p.length - x.p.length; });
+    parts.forEach(function (c) { c.d = Math.random() * 600; });
+    lw = Math.max(.8, r.width / 300);
     return parts.length > 0;
   }
 
@@ -163,24 +167,35 @@
       ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
     }
 
-    /* جزيئات الشعار: منحنى بيزييه من الخارج إلى مكانها */
-    if (!settledShown) {
-      var allDone = true;
-      for (var j = 0; j < parts.length; j++) {
-        var p = parts[j], q = (t - p.d * .55) / p.dur;
-        if (q < 0) { allDone = false; continue; }
-        if (q < 1) allDone = false;
-        var e2 = ease(Math.min(1, q)), u = 1 - e2;
-        p.x = u * u * p.sx + 2 * u * e2 * p.cx + e2 * e2 * p.tx;
-        p.y = u * u * p.sy + 2 * u * e2 * p.cy + e2 * e2 * p.ty;
-        ctx.fillStyle = p.c;
-        ctx.globalAlpha = Math.min(1, q * 2.2);
-        ctx.fillRect(p.x, p.y, p.s, p.s);
-        if (q < .92) { ctx.globalAlpha = .18 * (1 - q); ctx.fillRect(p.x - (p.tx - p.x) * .04, p.y - (p.ty - p.y) * .04, p.s, p.s); }
+    /* النقش الذهبي: خطوط ضوء ترسم حدود الشعار، وبعدين يتعبّى ذهب */
+    var sf = 1 - Math.min(1, Math.max(0, (t - 2000) / 700));
+    if (sf > 0) {
+      ctx.lineJoin = ctx.lineCap = 'round';
+      for (var pass = 0; pass < 2; pass++) {
+        ctx.lineWidth = pass ? 1.1 * lw + .4 : 4.5 * lw;
+        ctx.strokeStyle = pass ? 'rgba(255,232,180,' + (.95 * sf).toFixed(3) + ')' : 'rgba(255,180,90,' + (.22 * sf).toFixed(3) + ')';
+        ctx.beginPath();
+        for (var j = 0; j < parts.length; j++) {
+          var c = parts[j], n = Math.floor(io3(Math.min(1, Math.max(0, (t - c.d) / T_TRACE))) * c.p.length);
+          if (n < 2) continue;
+          ctx.moveTo(c.p[0][0], c.p[0][1]);
+          for (var i2 = 1; i2 < n; i2++) ctx.lineTo(c.p[i2][0], c.p[i2][1]);
+        }
+        ctx.stroke();
       }
-      ctx.globalAlpha = 1;
-      if ((allDone && t > 600) || t > T_ASSEMBLE + 650) { settledShown = true; pre.classList.add('formed'); }
+      /* نجمة ضوء على رأس كل قلم */
+      for (var k2 = 0; k2 < Math.min(10, parts.length); k2++) {
+        var c2 = parts[k2], q2 = io3(Math.min(1, Math.max(0, (t - c2.d) / T_TRACE)));
+        if (q2 <= 0 || q2 >= 1) continue;
+        var pt = c2.p[Math.floor(q2 * (c2.p.length - 1))], R = 9 * lw;
+        var g = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], R);
+        g.addColorStop(0, 'rgba(255,250,230,' + (.9 * sf) + ')'); g.addColorStop(1, 'rgba(255,190,100,0)');
+        ctx.fillStyle = g; ctx.fillRect(pt[0] - R, pt[1] - R, R * 2, R * 2);
+        ctx.strokeStyle = 'rgba(255,250,230,' + (.7 * sf) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pt[0] - R * 1.6, pt[1]); ctx.lineTo(pt[0] + R * 1.6, pt[1]); ctx.moveTo(pt[0], pt[1] - R * 1.6); ctx.lineTo(pt[0], pt[1] + R * 1.6); ctx.stroke();
+      }
     }
+    if (!settledShown && t > T_FORM) { settledShown = true; pre.classList.add('formed'); }
     if (!burstDone && t > T_BURST) burst();
 
     /* الشرار */
